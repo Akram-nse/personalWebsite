@@ -45,6 +45,12 @@ h1 {
   color: color-mix(in srgb, var(--foreground) 65%, var(--background));
 }
 
+/* Softer than secondary — for the header quote only. Still above 3:1. */
+.quiet {
+  color: color-mix(in srgb, var(--foreground) 48%, var(--background));
+  font-weight: 400;
+}
+
 /* Shows the childhood photo once, shortly after load, so visitors learn the
    portrait responds to hover and tap. */
 @keyframes portrait-peek {

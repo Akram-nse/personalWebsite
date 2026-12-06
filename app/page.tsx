@@ -111,17 +111,17 @@ export default function Home() {
 
   return (
     <main className="px-6 pb-10 pt-12 sm:px-10 lg:px-[6vw] lg:text-[1.0625rem]">
-      {/* The last row is 1fr so the portrait's extra height lands below the
-          tagline instead of stretching the gaps between name and links. */}
-      <header className="grid grid-cols-[1fr_auto] gap-x-6 sm:grid-rows-[auto_auto_1fr] sm:gap-x-10 lg:gap-x-16">
-        <h1 className="self-center font-serif text-[1.75rem] leading-tight tracking-[-0.01em] sm:text-[2rem] lg:text-[3rem]">
+      {/* Portrait spans the three text rows. Rows stay auto-sized so there is
+          no empty band between the about line and Experience. */}
+      <header className="grid grid-cols-[1fr_auto] gap-x-6 sm:gap-x-10 lg:gap-x-14">
+        <h1 className="self-center font-serif text-[1.75rem] leading-tight tracking-[-0.01em] sm:text-[2rem] lg:text-[2.75rem]">
           {profile.name}
         </h1>
-        <div className="col-span-2 mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-1 sm:mt-3 lg:mt-4">
-          <p className="secondary font-serif italic text-[0.9375rem] lg:text-[1rem]">
+        <div className="col-span-2 mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 sm:col-span-1">
+          <p className="quiet font-serif text-[0.875rem] italic lg:text-[0.9375rem]">
             <q>{profile.quote}</q>
           </p>
-          <ul className="flex items-center gap-x-4">
+          <ul className="flex items-center gap-x-3.5">
             {profile.links.map((link) => (
               <li key={link.href}>
                 {/* Padding with an equal negative margin gives a 32px tap
@@ -130,7 +130,7 @@ export default function Home() {
                   href={link.href}
                   aria-label={link.label}
                   title={link.label}
-                  className="-m-1.5 block p-1.5 opacity-80 hover:opacity-100"
+                  className="-m-1.5 block p-1.5 opacity-70 hover:opacity-100"
                   {...(isExternal(link.href)
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
@@ -141,36 +141,34 @@ export default function Home() {
             ))}
           </ul>
         </div>
-        <p className="col-span-2 mt-8 self-end sm:col-span-1 sm:mt-0 lg:mt-0">
-          {profile.tagline}
-        </p>
+        <p className="col-span-2 mt-5 sm:col-span-1 sm:mt-5">{profile.tagline}</p>
         <Portrait
           now={profile.portrait.now}
           then={profile.portrait.then}
           name={profile.name}
-          className="col-start-2 row-start-1 w-[5.5rem] self-start sm:row-end-4 sm:w-32 lg:w-44"
+          className="col-start-2 row-start-1 row-end-4 w-[5.5rem] self-start sm:w-28 lg:w-40"
         />
       </header>
 
       {visible.map((section) => (
-        <section key={section.title} className="mt-6 lg:mt-7">
-          <h2 className="border-b border-border pb-1.5 font-serif text-[1.375rem] font-semibold lg:text-[1.625rem]">
+        <section key={section.title} className="mt-10">
+          <h2 className="border-b border-border pb-1.5 font-serif text-[1.25rem] font-semibold lg:text-[1.5rem]">
             {section.title}
           </h2>
           {section.entries?.some((entry) => entry.organization) ? (
-            <ul className="mt-4 space-y-5">
+            <ul className="mt-3 space-y-4">
               {section.entries.map((entry) => (
                 <RoleRow key={entry.title} entry={entry} />
               ))}
             </ul>
           ) : section.entries?.length ? (
-            <ul className="mt-4 grid grid-cols-[1fr_auto] gap-x-6 gap-y-3 sm:grid-cols-[8.5rem_1fr_auto] lg:grid-cols-[13rem_1fr_auto] lg:gap-x-10">
+            <ul className="mt-3 grid grid-cols-[1fr_auto] gap-x-6 gap-y-4 sm:grid-cols-[8.5rem_1fr_auto] lg:grid-cols-[12rem_1fr_auto] lg:gap-x-8">
               {section.entries.map((entry) => (
                 <EntryRow key={entry.title} entry={entry} />
               ))}
             </ul>
           ) : null}
-          {section.body ? <p className="mt-4">{section.body}</p> : null}
+          {section.body ? <p className="mt-3">{section.body}</p> : null}
         </section>
       ))}
     </main>
