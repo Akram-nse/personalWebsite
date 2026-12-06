@@ -117,14 +117,9 @@ export default function Home() {
         <h1 className="self-center font-serif text-[1.75rem] leading-tight tracking-[-0.01em] sm:text-[2rem] lg:text-[3rem]">
           {profile.name}
         </h1>
-        <div className="col-span-2 mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-1 sm:mt-3 lg:mt-5">
-          <p>
-            <q className="font-serif italic lg:text-[1.125rem]">
-              {profile.quote.text}
-            </q>{" "}
-            <span className="secondary whitespace-nowrap">
-              &mdash; {profile.quote.attribution}
-            </span>
+        <div className="col-span-2 mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-1 sm:mt-3 lg:mt-4">
+          <p className="secondary font-serif italic text-[0.9375rem] lg:text-[1rem]">
+            <q>{profile.quote}</q>
           </p>
           <ul className="flex items-center gap-x-4">
             {profile.links.map((link) => (
@@ -146,7 +141,7 @@ export default function Home() {
             ))}
           </ul>
         </div>
-        <p className="col-span-2 mt-4 sm:col-span-1 lg:mt-5">{profile.tagline}</p>
+        <p className="col-span-2 mt-8 self-center sm:col-span-1 sm:mt-0 lg:mt-0">{profile.tagline}</p>
         <Portrait
           now={profile.portrait.now}
           then={profile.portrait.then}

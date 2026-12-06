@@ -31,11 +31,8 @@ export const profile = {
   name: "Akram Nsengiyumva",
   url: "https://akramns.com",
   tagline:
-    "Software engineering student and researcher. I build iOS apps. Currently exploring computer-use agents.",
-  quote: {
-    text: "Take a simple idea, take it very seriously.",
-    attribution: "C. Munger",
-  },
+    "Software engineering student. I build IOS apps. Currently exploring computer-use agents.",
+  quote: "Take a simple idea, take it very seriously.",
   links: [
     {
       label: "Email akram@yvsocial.com",
