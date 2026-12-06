@@ -1,13 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The portfolio moved to the site root and the inspo page was retired.
-  // Keep previously shared links working.
+  // The site is a single page. Keep previously shared links working.
   async redirects() {
-    return [
-      { source: "/portfolio", destination: "/", permanent: true },
-      { source: "/inspo", destination: "/", permanent: true },
-    ];
+    return ["/portfolio", "/inspo", "/timeline", "/about"].map((source) => ({
+      source,
+      destination: "/",
+      permanent: true,
+    }));
   },
 };
 
