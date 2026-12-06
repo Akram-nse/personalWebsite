@@ -14,11 +14,18 @@
   --font-serif: var(--font-playfair), Georgia, serif;
 }
 
+/* Every size on the page is in rem, so the layout keeps its proportions and
+   fills the window on screens wider than a 13-inch laptop (about 1470px,
+   where 1.09vw is 16px). Below that it stays at the reader's default size. */
+html {
+  font-size: clamp(100%, 1.09vw, 175%);
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

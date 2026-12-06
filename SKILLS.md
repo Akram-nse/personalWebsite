@@ -19,6 +19,7 @@ The content is the site. It is one page of plain lists that should fit on roughl
 
 - Colours come from the tokens in `app/globals.css`: background `#f5f0eb`, foreground `#1a1a1a`, border `#d6d0c8`. The portrait frame uses `#e8e2da`.
 - Playfair Display is for the name and section headings only. Section headings are semibold with a hairline rule beneath. Everything else is Geist at the body size.
+- The page fills the window; there is no centred column. Sizes are in rem, and the root font size grows with the window above about 1470px (see `app/globals.css`), so use rem rather than px for anything new.
 - Body text is full-contrast foreground. Use the `secondary` class for years; nothing on the page should fall below 4.5:1 contrast.
 - The portrait crossfade is the only motion on the site. Don't add animation, badges, pills, cards or a navigation bar.
 - The contact links are the only icons. Each needs a `label`, which screen readers and the hover tooltip use.

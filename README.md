@@ -49,7 +49,7 @@ To add a new kind of work, add a section: `{ title: "Research", entries: [...] }
 
 ### Portrait
 
-`public/portrait/now.jpg` and `then.jpg` are 640×640 cutouts on `#e8e2da`, cropped so the eyes sit at the same height and spacing in both. Keep that alignment when replacing either one, or the crossfade will jump.
+`public/portrait/now.jpg` and `then.jpg` are 960×960 cutouts on `#e8e2da`, cropped so the eyes sit at the same height and spacing in both. Keep that alignment when replacing either one, or the crossfade will jump.
 
 ### Link preview image
 

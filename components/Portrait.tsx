@@ -3,6 +3,10 @@
 import { useState } from "react";
 import Image from "next/image";
 
+/* 14rem on large screens, where the root font size grows at 1.09vw. */
+const SIZES =
+  "(min-width: 1024px) max(224px, 15.3vw), (min-width: 640px) 144px, 88px";
+
 interface PortraitProps {
   now: string;
   then: string;
@@ -35,14 +39,14 @@ export default function Portrait({
         alt=""
         fill
         priority
-        sizes="(min-width: 640px) 144px, 88px"
+        sizes={SIZES}
         className="object-cover"
       />
       <Image
         src={then}
         alt=""
         fill
-        sizes="(min-width: 640px) 144px, 88px"
+        sizes={SIZES}
         className={`object-cover transition-opacity duration-500 ease-out group-focus-visible:opacity-100 motion-reduce:transition-none [@media(hover:hover)]:group-hover:opacity-100 ${
           showThen ? "opacity-100" : "opacity-0"
         }`}

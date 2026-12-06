@@ -66,7 +66,9 @@ function EntryRow({ entry }: { entry: Entry }) {
         {entry.description}
       </p>
       {entry.year ? (
-        <p className="secondary whitespace-nowrap tabular-nums sm:text-right">{entry.year}</p>
+        <p className="secondary whitespace-nowrap tabular-nums sm:text-right">
+          {entry.year}
+        </p>
       ) : null}
     </li>
   );
@@ -76,14 +78,14 @@ export default function Home() {
   const visible = sections.filter((s) => s.entries?.length || s.body);
 
   return (
-    <main className="mx-auto max-w-[44rem] px-6 pb-12 pt-12 sm:pt-16">
+    <main className="px-6 pb-10 pt-12 sm:px-10 lg:px-[6vw] lg:text-[1.0625rem]">
       {/* The last row is 1fr so the portrait's extra height lands below the
           tagline instead of stretching the gaps between name and links. */}
-      <header className="grid grid-cols-[1fr_auto] gap-x-6 sm:grid-rows-[auto_auto_1fr] sm:gap-x-10">
-        <h1 className="self-center font-serif text-[1.75rem] leading-tight tracking-[-0.01em] sm:text-[2rem]">
+      <header className="grid grid-cols-[1fr_auto] gap-x-6 sm:grid-rows-[auto_auto_1fr] sm:gap-x-10 lg:gap-x-16">
+        <h1 className="self-center font-serif text-[1.75rem] leading-tight tracking-[-0.01em] sm:text-[2rem] lg:text-[3rem]">
           {profile.name}
         </h1>
-        <ul className="col-span-2 mt-4 flex items-center gap-x-4 sm:col-span-1 sm:mt-3">
+        <ul className="col-span-2 mt-4 flex items-center gap-x-4 sm:col-span-1 sm:mt-3 lg:mt-5">
           {profile.links.map((link) => (
             <li key={link.href}>
               {/* Padding with an equal negative margin gives a 32px tap
@@ -102,22 +104,22 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <p className="col-span-2 mt-4 sm:col-span-1">{profile.tagline}</p>
+        <p className="col-span-2 mt-4 sm:col-span-1 lg:mt-5">{profile.tagline}</p>
         <Portrait
           now={profile.portrait.now}
           then={profile.portrait.then}
           name={profile.name}
-          className="col-start-2 row-start-1 w-[5.5rem] self-start sm:row-end-4 sm:w-36"
+          className="col-start-2 row-start-1 w-[5.5rem] self-start sm:row-end-4 sm:w-36 lg:w-56"
         />
       </header>
 
       {visible.map((section) => (
-        <section key={section.title} className="mt-10">
-          <h2 className="border-b border-border pb-1.5 font-serif text-[1.375rem] font-semibold">
+        <section key={section.title} className="mt-9">
+          <h2 className="border-b border-border pb-1.5 font-serif text-[1.375rem] font-semibold lg:text-[1.625rem]">
             {section.title}
           </h2>
           {section.entries?.length ? (
-            <ul className="mt-4 grid grid-cols-[1fr_auto] gap-x-6 gap-y-3 sm:grid-cols-[8.5rem_1fr_auto]">
+            <ul className="mt-4 grid grid-cols-[1fr_auto] gap-x-6 gap-y-3 sm:grid-cols-[8.5rem_1fr_auto] lg:grid-cols-[13rem_1fr_auto] lg:gap-x-10">
               {section.entries.map((entry) => (
                 <EntryRow key={entry.title} entry={entry} />
               ))}
