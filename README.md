@@ -1,6 +1,6 @@
 # Akram Nsengiyumva — Personal Site
 
-A minimal editorial personal site built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.
+A single static page built with Next.js, TypeScript and Tailwind CSS.
 
 ## Quick Start
 
@@ -15,43 +15,45 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```
 app/
-  layout.tsx          Root layout with persistent contact button
-  page.tsx            Home: portfolio (selected work)
-  timeline/page.tsx   Landing hero + scrollable timeline
-  about/page.tsx      Brief about page
-  globals.css         Theme tokens and base styles
-
+  layout.tsx          Fonts and metadata
+  page.tsx            The page: header, then one block per section
+  globals.css         Colour tokens and base type
 components/
-  Header.tsx          Nav with scroll-collapse behavior (home only)
-  PersistentContactButton.tsx   Fixed contact popover (all pages)
-  QuoteHero.tsx       Centered name + quote landing section
-  TimelineIntro.tsx   Timeline intro that fades on scroll
-  TimelineRail.tsx    Left-side active section indicator
-  TimelineSection.tsx Alternating text/image section
-  ImageSlideshow.tsx  Auto/manual image carousel with captions
-
+  Portrait.tsx        Photo that crossfades to a childhood photo
 content/
-  site.ts             All editable copy, timeline data, and contact info
+  site.ts             All copy: profile, links, sections
+public/
+  portrait/           now.jpg and then.jpg
 ```
 
 ## Where to Edit
 
-### Timeline content
-All timeline sections live in `content/site.ts` as the `timelineSections` array. Each entry has:
-- `id` / `title` — section identifier and display name
-- `body` — the text for that section
-- `images` — array of `{ src, caption }` objects for the slideshow
-- `side` — `"left"` or `"right"` to control image placement
+Everything on the page comes from `content/site.ts`.
 
-### Adding real images
-1. Place images in `public/timeline/` (e.g. `public/timeline/botswana-1.jpg`)
-2. Update the `images` array for the corresponding section in `content/site.ts`
+- `profile` holds the name, tagline, contact links and portrait paths. The tagline is also the site description in link previews.
+- `sections` is the list of sections in render order. A section with no entries and no body is not rendered, so `Experience` appears once it has its first entry.
 
-### Contact links
-Update `contactInfo` in `content/site.ts`.
+To add a project, paper, post or role, add one entry to the right section:
 
-### Portfolio and About pages
-Update `portfolioPage` and `aboutPage` objects in `content/site.ts`.
+```ts
+{
+  id: "snaplock",            // optional anchor, /#snaplock
+  title: "SnapLock",
+  href: "https://…",         // optional, makes the title a link
+  description: "One or two sentences.",
+  year: "2025",
+}
+```
+
+To add a new kind of work, add a section: `{ title: "Research", entries: [...] }`.
+
+### Portrait
+
+`public/portrait/now.jpg` and `then.jpg` are 640×640 cutouts on `#e8e2da`, cropped so the eyes sit at the same height and spacing in both. Keep that alignment when replacing either one, or the crossfade will jump.
+
+### Link preview image
+
+`app/opengraph-image.png` and `app/twitter-image.png` are a 1200×630 screenshot of the top of the page. Retake them when the header changes.
 
 ## Deploy
 
