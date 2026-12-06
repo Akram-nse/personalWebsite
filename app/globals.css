@@ -44,3 +44,26 @@ h1 {
 .secondary {
   color: color-mix(in srgb, var(--foreground) 65%, var(--background));
 }
+
+/* Shows the childhood photo once, shortly after load, so visitors learn the
+   portrait responds to hover and tap. */
+@keyframes portrait-peek {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  35%,
+  65% {
+    opacity: 1;
+  }
+}
+
+.portrait-peek {
+  animation: portrait-peek 2.6s ease-in-out 1.2s 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-peek {
+    animation: none;
+  }
+}
