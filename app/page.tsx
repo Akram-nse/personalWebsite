@@ -141,17 +141,19 @@ export default function Home() {
             ))}
           </ul>
         </div>
-        <p className="col-span-2 mt-8 self-center sm:col-span-1 sm:mt-0 lg:mt-0">{profile.tagline}</p>
+        <p className="col-span-2 mt-8 self-end sm:col-span-1 sm:mt-0 lg:mt-0">
+          {profile.tagline}
+        </p>
         <Portrait
           now={profile.portrait.now}
           then={profile.portrait.then}
           name={profile.name}
-          className="col-start-2 row-start-1 w-[5.5rem] self-start sm:row-end-4 sm:w-36 lg:w-56"
+          className="col-start-2 row-start-1 w-[5.5rem] self-start sm:row-end-4 sm:w-32 lg:w-44"
         />
       </header>
 
       {visible.map((section) => (
-        <section key={section.title} className="mt-9">
+        <section key={section.title} className="mt-6 lg:mt-7">
           <h2 className="border-b border-border pb-1.5 font-serif text-[1.375rem] font-semibold lg:text-[1.625rem]">
             {section.title}
           </h2>

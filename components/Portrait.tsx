@@ -3,9 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 
-/* 14rem on large screens, where the root font size grows at 1.09vw. */
+/* 11rem on large screens, where the root font size grows at 1.09vw. */
 const SIZES =
-  "(min-width: 1024px) max(224px, 15.3vw), (min-width: 640px) 144px, 88px";
+  "(min-width: 1024px) max(176px, 12vw), (min-width: 640px) 128px, 88px";
 
 interface PortraitProps {
   now: string;
