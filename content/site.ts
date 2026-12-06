@@ -13,6 +13,10 @@ export interface Entry {
   href?: string;
   description: string;
   year?: string;
+  /** Employer or lab. Entries with one render as roles, with the logo. */
+  organization?: string;
+  /** Path under /public, e.g. /logos/university-of-miami.svg. */
+  logo?: string;
 }
 
 /** A section renders only when it has entries or a body. */
@@ -27,7 +31,11 @@ export const profile = {
   name: "Akram Nsengiyumva",
   url: "https://akramns.com",
   tagline:
-    "Software engineering student at the University of Miami. I build iOS apps, currently exploring computer-use agents.",
+    "Software engineering student and researcher. I build iOS apps. Currently exploring computer-use agents.",
+  quote: {
+    text: "Take a simple idea, take it very seriously.",
+    attribution: "C. Munger",
+  },
   links: [
     {
       label: "Email akram@yvsocial.com",
@@ -50,7 +58,16 @@ export const profile = {
 export const sections: Section[] = [
   {
     title: "Experience",
-    entries: [],
+    entries: [
+      {
+        id: "miller-school",
+        title: "Software Engineering Research Assistant",
+        organization: "University of Miami Miller School of Medicine",
+        logo: "/logos/university-of-miami.svg",
+        description: "Developing XR/VR and AI tools to mitigate substance use.",
+        year: "2026\u2013present",
+      },
+    ],
   },
   {
     title: "Projects",

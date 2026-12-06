@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Portrait from "@/components/Portrait";
 import {
   profile,
@@ -74,6 +75,37 @@ function EntryRow({ entry }: { entry: Entry }) {
   );
 }
 
+/** A role: logo tile, title, organization and dates, then the description. */
+function RoleRow({ entry }: { entry: Entry }) {
+  return (
+    <li
+      id={entry.id}
+      className="grid scroll-mt-8 grid-cols-[auto_1fr] gap-x-4 sm:grid-cols-[auto_1fr_auto] lg:gap-x-5"
+    >
+      {entry.logo ? (
+        <span className="row-span-4 flex size-12 items-center justify-center self-start rounded-md border border-border bg-[#fdfcf8] p-2 lg:size-14">
+          <Image
+            src={entry.logo}
+            alt=""
+            width={48}
+            height={30}
+            unoptimized
+            className="h-auto w-full"
+          />
+        </span>
+      ) : null}
+      <h3 className="font-medium lg:text-[1.125rem]">{entry.title}</h3>
+      <p className="secondary col-start-2">{entry.organization}</p>
+      {entry.year ? (
+        <p className="secondary col-start-2 whitespace-nowrap tabular-nums sm:col-start-3 sm:row-start-1 sm:text-right">
+          {entry.year}
+        </p>
+      ) : null}
+      <p className="col-start-2 mt-1.5">{entry.description}</p>
+    </li>
+  );
+}
+
 export default function Home() {
   const visible = sections.filter((s) => s.entries?.length || s.body);
 
@@ -85,25 +117,35 @@ export default function Home() {
         <h1 className="self-center font-serif text-[1.75rem] leading-tight tracking-[-0.01em] sm:text-[2rem] lg:text-[3rem]">
           {profile.name}
         </h1>
-        <ul className="col-span-2 mt-4 flex items-center gap-x-4 sm:col-span-1 sm:mt-3 lg:mt-5">
-          {profile.links.map((link) => (
-            <li key={link.href}>
-              {/* Padding with an equal negative margin gives a 32px tap
-                  target without moving the icon. */}
-              <a
-                href={link.href}
-                aria-label={link.label}
-                title={link.label}
-                className="-m-1.5 block p-1.5 opacity-80 hover:opacity-100"
-                {...(isExternal(link.href)
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-              >
-                <LinkIcon icon={link.icon} />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="col-span-2 mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-1 sm:mt-3 lg:mt-5">
+          <p>
+            <q className="font-serif italic lg:text-[1.125rem]">
+              {profile.quote.text}
+            </q>{" "}
+            <span className="secondary whitespace-nowrap">
+              &mdash; {profile.quote.attribution}
+            </span>
+          </p>
+          <ul className="flex items-center gap-x-4">
+            {profile.links.map((link) => (
+              <li key={link.href}>
+                {/* Padding with an equal negative margin gives a 32px tap
+                    target without moving the icon. */}
+                <a
+                  href={link.href}
+                  aria-label={link.label}
+                  title={link.label}
+                  className="-m-1.5 block p-1.5 opacity-80 hover:opacity-100"
+                  {...(isExternal(link.href)
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
+                  <LinkIcon icon={link.icon} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
         <p className="col-span-2 mt-4 sm:col-span-1 lg:mt-5">{profile.tagline}</p>
         <Portrait
           now={profile.portrait.now}
@@ -118,7 +160,13 @@ export default function Home() {
           <h2 className="border-b border-border pb-1.5 font-serif text-[1.375rem] font-semibold lg:text-[1.625rem]">
             {section.title}
           </h2>
-          {section.entries?.length ? (
+          {section.entries?.some((entry) => entry.organization) ? (
+            <ul className="mt-4 space-y-5">
+              {section.entries.map((entry) => (
+                <RoleRow key={entry.title} entry={entry} />
+              ))}
+            </ul>
+          ) : section.entries?.length ? (
             <ul className="mt-4 grid grid-cols-[1fr_auto] gap-x-6 gap-y-3 sm:grid-cols-[8.5rem_1fr_auto] lg:grid-cols-[13rem_1fr_auto] lg:gap-x-10">
               {section.entries.map((entry) => (
                 <EntryRow key={entry.title} entry={entry} />
