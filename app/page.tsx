@@ -1,5 +1,10 @@
 import Portrait from "@/components/Portrait";
-import { profile, sections, type Entry } from "@/content/site";
+import {
+  profile,
+  sections,
+  type Entry,
+  type SiteLink,
+} from "@/content/site";
 
 const linkClass =
   "underline decoration-foreground/30 underline-offset-[3px] hover:decoration-foreground";
@@ -8,11 +13,39 @@ function isExternal(href: string) {
   return href.startsWith("http");
 }
 
+function LinkIcon({ icon }: { icon: SiteLink["icon"] }) {
+  if (icon === "linkedin") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-current">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="size-[1.375rem] stroke-current"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  );
+}
+
+/**
+ * Each row is a subgrid of its section's list, so the year column is as wide
+ * as the longest year in that section and the descriptions line up.
+ */
 function EntryRow({ entry }: { entry: Entry }) {
   return (
     <li
       id={entry.id}
-      className="grid scroll-mt-8 grid-cols-[1fr_auto] gap-x-6 sm:grid-cols-[9rem_1fr_auto]"
+      className="col-span-2 grid scroll-mt-8 grid-cols-subgrid sm:col-span-3"
     >
       <h3 className="font-medium">
         {entry.href ? (
@@ -33,7 +66,7 @@ function EntryRow({ entry }: { entry: Entry }) {
         {entry.description}
       </p>
       {entry.year ? (
-        <p className="secondary tabular-nums sm:text-right">{entry.year}</p>
+        <p className="secondary whitespace-nowrap tabular-nums sm:text-right">{entry.year}</p>
       ) : null}
     </li>
   );
@@ -43,24 +76,28 @@ export default function Home() {
   const visible = sections.filter((s) => s.entries?.length || s.body);
 
   return (
-    <main className="mx-auto max-w-[44rem] px-6 pb-16 pt-12 sm:pt-20">
+    <main className="mx-auto max-w-[44rem] px-6 pb-12 pt-12 sm:pt-16">
       {/* The last row is 1fr so the portrait's extra height lands below the
           tagline instead of stretching the gaps between name and links. */}
       <header className="grid grid-cols-[1fr_auto] gap-x-6 sm:grid-rows-[auto_auto_1fr] sm:gap-x-10">
         <h1 className="self-center font-serif text-[1.75rem] leading-tight tracking-[-0.01em] sm:text-[2rem]">
           {profile.name}
         </h1>
-        <ul className="col-span-2 mt-4 flex flex-wrap gap-x-4 gap-y-1 sm:col-span-1 sm:mt-3">
+        <ul className="col-span-2 mt-4 flex items-center gap-x-4 sm:col-span-1 sm:mt-3">
           {profile.links.map((link) => (
             <li key={link.href}>
+              {/* Padding with an equal negative margin gives a 32px tap
+                  target without moving the icon. */}
               <a
                 href={link.href}
-                className={linkClass}
+                aria-label={link.label}
+                title={link.label}
+                className="-m-1.5 block p-1.5 opacity-80 hover:opacity-100"
                 {...(isExternal(link.href)
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
               >
-                {link.label}
+                <LinkIcon icon={link.icon} />
               </a>
             </li>
           ))}
@@ -75,16 +112,18 @@ export default function Home() {
       </header>
 
       {visible.map((section) => (
-        <section key={section.title} className="mt-10 sm:mt-12">
-          <h2 className="font-serif text-xl">{section.title}</h2>
+        <section key={section.title} className="mt-10">
+          <h2 className="border-b border-border pb-1.5 font-serif text-[1.375rem] font-semibold">
+            {section.title}
+          </h2>
           {section.entries?.length ? (
-            <ul className="mt-3 space-y-3">
+            <ul className="mt-4 grid grid-cols-[1fr_auto] gap-x-6 gap-y-3 sm:grid-cols-[8.5rem_1fr_auto]">
               {section.entries.map((entry) => (
                 <EntryRow key={entry.title} entry={entry} />
               ))}
             </ul>
           ) : null}
-          {section.body ? <p className="mt-3">{section.body}</p> : null}
+          {section.body ? <p className="mt-4">{section.body}</p> : null}
         </section>
       ))}
     </main>

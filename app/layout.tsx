@@ -11,7 +11,7 @@ const geistSans = Geist({
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["500"],
+  weight: ["500", "600"],
 });
 
 export const metadata: Metadata = {

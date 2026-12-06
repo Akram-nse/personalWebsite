@@ -1,6 +1,8 @@
 export interface SiteLink {
+  /** Not shown; read by screen readers and shown as the hover tooltip. */
   label: string;
   href: string;
+  icon: "email" | "linkedin";
 }
 
 export interface Entry {
@@ -25,14 +27,18 @@ export const profile = {
   name: "Akram Nsengiyumva",
   url: "https://akramns.com",
   tagline:
-    "Computer engineering student building iOS apps, agents and computer-use agents.",
+    "Software engineering student at the University of Miami. I build iOS apps, currently exploring computer-use agents.",
   links: [
-    { label: "akram@yvsocial.com", href: "mailto:akram@yvsocial.com" },
+    {
+      label: "Email akram@yvsocial.com",
+      href: "mailto:akram@yvsocial.com",
+      icon: "email",
+    },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/akram-nsengiyumva-23520a213/",
+      href: "https://www.linkedin.com/in/akram-nsengiyumva",
+      icon: "linkedin",
     },
-    { label: "X", href: "https://x.com/akramNse" },
   ] as SiteLink[],
   portrait: {
     now: "/portrait/now.jpg",
@@ -50,11 +56,26 @@ export const sections: Section[] = [
     title: "Projects",
     entries: [
       {
+        id: "veya",
+        title: "Veya",
+        description:
+          "AI security companion. First place at the University of Miami Business School AI Hackathon.",
+        year: "2026",
+      },
+      {
         id: "snaplock",
         title: "SnapLock",
         href: "https://apps.apple.com/us/app/snaplock-app-blocker/id6751025392",
         description:
-          "iOS app blocker. Apps stay locked until you scan a chosen barcode.",
+          "iOS app blocker. Apps stay locked until you scan a chosen barcode. 100+ paying users before I made it free.",
+        year: "2025",
+      },
+      {
+        id: "common-helper",
+        title: "Common Helper",
+        href: "https://devpost.com/software/common-helper",
+        description:
+          "Converts international transcripts to U.S. academic equivalents using LLMs. Third-place prize at the University of Miami Horizon AI Hackathon.",
         year: "2025",
       },
       {
@@ -70,23 +91,16 @@ export const sections: Section[] = [
     title: "Other",
     entries: [
       {
-        id: "vector",
-        title: "Vector",
-        description: "Prototype of an AI agent harness for family homes.",
-        year: "2026",
-      },
-      {
-        id: "common-helper",
-        title: "Common Helper",
-        href: "https://devpost.com/software/common-helper",
+        id: "yv-social",
+        title: "YV Social",
         description:
-          "Converts international transcripts to U.S. academic equivalents using LLMs. Third-place prize at the University of Miami Horizon AI Hackathon.",
-        year: "2025",
+          "Marketing agency in Botswana. Built websites and ran Meta ads for local businesses, including Ethiopian Airlines Botswana.",
+        year: "2022\u20132023",
       },
     ],
   },
   {
     title: "Background",
-    body: "Born in Botswana to refugees of the Rwandan genocide. Taught myself to program, started a marketing agency at 16 and signed Ethiopian Airlines Botswana as a client at 17.",
+    body: "Born in Botswana to refugees of the Rwandan genocide. Taught myself to program and started a marketing agency in high school before moving to the U.S. for college.",
   },
 ];
